@@ -1,0 +1,5 @@
+dataset,variable,issue_identified,transformation_applied,rationale
+India-Tourism-Statistics-2021-Table-5.2.3.csv,names / circle / monument_name,Trailing spaces in headers and text fields; embedded Total rows,"clean_names(), str_trim(), added is_subtotal flag",Prevent column reference errors and separate circle totals from individual monuments
+India-Tourism-Statistics-2021-Table-5.2.3.csv,pct_growth_foreign_calc,NA/Inf when baseline 2019-20 foreign visitors were zero,Recalculated growth with explicit check for baseline > 0,Ensure numerical integrity for statistical calculations
+archive/q1.csv - q4.csv,"f1-f41, y",Columns f1-f41 unmapped by uploader; row years implicit (2005-2016),"Extracted target y, assigned verified years 2005:2016, indexed quarters Q1-Q4",Preserves 100% verified quarterly arrival totals without fabricating country features
+fta_monthly_manual.csv + MoT Table 2.3.1,year 2020,Raw manual file had 12-month gap in 2020 due to international flight shutdown,Added verified monthly data from MoT Table 2.3.1 to complete continuous 72-month series,Required for time-series modeling (ARIMA/ETS) and accurate Pre vs Post-COVID recovery tracking
